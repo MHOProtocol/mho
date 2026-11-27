@@ -8,6 +8,7 @@ The mho is the unit of conductance: the ohm, turned around. MHO takes the OHM mo
 - App: https://mhoprotocol.xyz/app
 - Docs: https://mhoprotocol.xyz/docs
 - X: https://x.com/MHOProtocol
+- $MHO on Robinhood Chain: `0x072339f8915fa208e2f0c05055a82bc10b995804`
 
 ## How it works
 

@@ -17,7 +17,7 @@ const DATA_PATH = process.env.DATA_PATH || path.join(ROOT, 'data.json');
 // $MHO on Robinhood Chain. Staking opens the instant this is known: set MHO_MINT, or POST /api/admin/mint (no redeploy, persisted).
 // PAUSE switch: no new stakes or bonds while paused (env DEPOSITS_PAUSED=1 or /api/admin/pause?key=…&on=1). Off by default.
 let PAUSED = process.env.DEPOSITS_PAUSED === '1';
-let MHO_MINT = (process.env.MHO_MINT || '').toLowerCase(), MINT_DEC = +(process.env.MHO_DECIMALS || 18);
+let MHO_MINT = (process.env.MHO_MINT || '0x072339f8915fa208e2f0c05055a82bc10b995804').toLowerCase(), MINT_DEC = +(process.env.MHO_DECIMALS || 18);
 // staking custody: real $MHO deposits land here (key held offline by the operator — never on this server)
 const TREASURY_WALLET = process.env.TREASURY_WALLET || '';
 const USDG = (process.env.USDG_ADDR || '0x5fc5360d0400a0fd4f2af552add042d716f1d168').toLowerCase();  // native USDG on Robinhood Chain (6 dp)
