@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MHO Docs · staking, bonds, treasury on Robinhood Chain</title>
 <meta name="description" content="How MHO works: staking and the rebase index, bond pricing and on-chain verification, the treasury, payouts, network details and API.">
-<meta property="og:image" content="https://mhoprotocol.xyz/client/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mhoprotocol.xyz/client/og.png"><link rel="canonical" href="https://mhoprotocol.xyz/docs"><meta property="og:url" content="https://mhoprotocol.xyz/docs">
+<meta property="og:image" content="https://mhoprotocol.xyz/client/og.png"><meta name="twitter:site" content="@MHOProtocol"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mhoprotocol.xyz/client/og.png"><link rel="canonical" href="https://mhoprotocol.xyz/docs"><meta property="og:url" content="https://mhoprotocol.xyz/docs">
 <link rel="icon" href="/client/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/client/hl.css">
@@ -83,7 +83,7 @@ POST /api/unstake    { wallet, amount }</pre>
 <h2 id="risks">Risks</h2>
 <p>MHO's price can fall. The APY is an emission rate paid in MHO, not a promised dollar return. The treasury is a single wallet, and rebases, vesting and the payout queue run in the MHO ledger rather than a smart contract, with payouts sent by the operator. Only commit what you can afford to lose.</p>
 </main></div>
-<footer class="foot"><div class="wrap"><div class="logo"><img src="/client/mark.svg" alt="" width="22" height="22">MHO</div><p>The (3,3) reserve of Robinhood Chain. <a href="/">Home</a> · <a href="/app">App</a> · <a href="#" data-x hidden target="_blank" rel="noopener">X</a></p></div></footer>
+<footer class="foot"><div class="wrap"><div class="logo"><img src="/client/mark.svg" alt="" width="22" height="22">MHO</div><p>The (3,3) reserve of Robinhood Chain. <a href="/">Home</a> · <a href="/app">App</a> · <a href="https://x.com/MHOProtocol" target="_blank" rel="noopener">X</a> · <a href="https://github.com/MHOProtocol/mho" target="_blank" rel="noopener">GitHub</a></p></div></footer>
 <script>fetch('/api/config').then((r)=>r.json()).then((c)=>{document.querySelectorAll('[data-x]').forEach((a)=>{if(c.x){a.href=c.x;a.hidden=false;}});document.querySelectorAll('[data-tre]').forEach((e)=>{if(/^0x[0-9a-fA-F]{40}$/.test(c.treasury||''))e.textContent=c.treasury;});}).catch(()=>{});</script>
 </body>
 </html>

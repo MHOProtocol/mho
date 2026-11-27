@@ -7,6 +7,7 @@ The mho is the unit of conductance: the ohm, turned around. MHO takes the OHM mo
 - Site: https://mhoprotocol.xyz
 - App: https://mhoprotocol.xyz/app
 - Docs: https://mhoprotocol.xyz/docs
+- X: https://x.com/MHOProtocol
 
 ## How it works
 
