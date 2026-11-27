@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MHO App · stake, bond, compound · Robinhood Chain</title>
+<meta name="description" content="Stake MHO to compound every epoch, bond ETH or USDG for discounted MHO. The (3,3) reserve currency of Robinhood Chain.">
+<meta property="og:image" content="https://mhoprotocol.xyz/client/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mhoprotocol.xyz/client/og.png"><link rel="canonical" href="https://mhoprotocol.xyz/app"><meta property="og:url" content="https://mhoprotocol.xyz/app">
+<link rel="icon" href="/client/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/client/hl.css">
+<style>
+.app{display:grid;grid-template-columns:1fr;gap:14px;padding:18px 0 40px}
+.hero2{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.apycard{position:relative;overflow:hidden;padding:26px 26px 22px}.apycard:after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,5,.22),transparent 65%)}
+.apycard .v{font:700 clamp(40px,6vw,64px)/1 var(--sans);letter-spacing:-.03em;color:var(--acc2);margin-top:12px;text-shadow:0 0 40px rgba(157,255,168,.25)}
+.apycard.boosting .v{color:var(--gold)}
+.ringw{display:flex;align-items:center;gap:22px}.ring{--p:0deg;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--acc) var(--p),var(--p3) 0);display:grid;place-items:center;flex:none}.ring>div{width:86px;height:86px;border-radius:50%;background:var(--p1);display:grid;place-items:center;font:600 20px var(--mono);color:var(--ink)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat .l{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.stat .v{font:600 24px var(--sans);letter-spacing:-.01em;margin-top:8px}.stat .s{font:400 12px var(--mono);color:var(--dim);margin-top:6px}
+.tape{max-height:320px;overflow:auto}.trow{display:grid;grid-template-columns:84px 1fr auto 54px;gap:12px;padding:9px 0;border-top:1px solid var(--ln);font-size:13px;align-items:center}.trow:first-child{border-top:0}
+.side{font:600 10.5px var(--mono);letter-spacing:.06em;padding:3px 7px;border-radius:4px;text-align:center}.side.up{background:rgba(62,224,160,.12);color:var(--up)}.side.dn{background:rgba(240,82,107,.12);color:var(--down)}.side.ac{background:rgba(157,255,168,.12);color:var(--acc2)}
+.bar{height:8px;border-radius:99px;background:var(--p3);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s}
+.seg{display:inline-flex;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:3px;margin:16px 0}.seg button{background:none;border:0;color:var(--dim);font:600 13px var(--sans);padding:8px 18px;border-radius:6px;cursor:pointer}.seg button.on{background:var(--p3);color:var(--ink)}
+.field{display:flex;gap:10px}.ig{flex:1;display:flex;align-items:center;background:var(--bg);border:1px solid var(--ln2);border-radius:8px;padding:0 12px}.ig:focus-within{border-color:var(--acc)}.ig input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:500 18px var(--mono);padding:13px 0;min-width:0}.max{font:600 11px var(--mono);color:var(--acc);cursor:pointer}
+.rows .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln);font-size:13.5px}.rows .row span{color:var(--dim)}.rows .row b{font:500 13.5px var(--mono)}
+.bignum{font:700 38px var(--sans);letter-spacing:-.02em;color:var(--acc2);margin-top:6px}
+.bonds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.bond{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:18px;transition:border-color .2s}.bond:hover{border-color:var(--ln2)}
+.bh{display:flex;align-items:center;gap:12px;margin-bottom:14px}.bh h3{font:700 18px var(--sans)}.asset{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--sans);background:var(--acc);color:var(--bg)}.asset.usdg{background:#2775ca;color:#fff}.asset.weth{background:var(--p3);color:var(--acc2);border:1px solid var(--acc)}
+.disc{margin-left:auto;font:700 18px var(--mono);color:var(--up)}.dl{font:400 11.5px var(--mono);color:var(--mut);margin-top:3px}
+.br{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--ln);font-size:13px}.br span{color:var(--dim)}
+.bf{display:flex;gap:8px;margin-top:14px}.bf input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--ln2);border-radius:8px;color:var(--ink);font:500 14px var(--mono);padding:11px 12px;outline:0}.bf input:focus{border-color:var(--acc)}.bf button{background:var(--acc);color:var(--bg);border:0;border-radius:8px;font:700 13px var(--sans);padding:0 18px;cursor:pointer}.bf button:hover{background:var(--acc2)}
+.yb{display:grid;grid-template-columns:1.2fr 1fr auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--ln);font-size:13.5px}.prog{height:6px;border-radius:99px;background:var(--p3);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
+.brow{display:flex;gap:10px;margin-top:16px}
+.ca{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--ln2);border-radius:10px;background:var(--p1);text-decoration:none;color:var(--ink)}.ca .k{font:600 11px var(--mono);color:var(--acc);letter-spacing:.08em}.ca .v{font:500 13px var(--mono);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ca.pre .v{color:var(--dim)}.ca .cp{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);border-radius:6px;font:600 12px var(--sans);padding:6px 12px;cursor:pointer}
+.rk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:var(--p3);font:600 11px var(--mono);color:var(--acc2);margin-right:4px}
+.app>*,.hero2>*,.g2>*,.g3>*,.g4>*,.bonds>*{min-width:0}.ca .v{min-width:0}
+.hide{display:none!important}.r{text-align:right}.mut{color:var(--mut)}.tl{color:var(--acc2)}
+input[type=range]{accent-color:var(--acc)}
+@media(max-width:980px){.hero2,.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g3,.bonds{grid-template-columns:1fr}.yb{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap hrow">
+  <a class="logo" href="/"><img src="/client/mark.svg" alt="" width="26" height="26">MHO</a>
+  <nav class="tabs">
+    <a class="tab on" data-view="dash">Dashboard</a><a class="tab" data-view="stake">Stake</a><a class="tab" data-view="bond">Bond</a><a class="tab" data-view="calc">Calculator</a><a class="tab" href="/docs">Docs</a>
+  </nav>
+  <div class="wbox"><span class="net"><i></i>Robinhood Chain</span><a class="icb" href="#" data-x hidden target="_blank" rel="noopener" aria-label="MHO on X">𝕏</a><button class="btn primary" id="connectBtn">Connect</button></div>
+</div></header>
+
+<main class="wrap app">
+  <a class="ca pre" id="ca" href="#bond"><span class="k">$MHO</span><span class="v" id="caV">launching on Robinhood Chain</span><button class="cp" id="caCopy" type="button" style="display:none">Copy</button></a>
+
+  <!-- DASHBOARD -->
+  <section id="dash" class="app" style="padding:0">
+    <div class="hero2">
+      <div class="card apycard stat"><div class="l">Staking APY</div><div class="v" id="mApy">—</div><div class="s" id="mApyNote">—</div>
+        <div class="row" style="margin-top:18px;gap:10px"><a class="btn primary" href="#stake" onclick="document.querySelector('[data-view=stake]').click();return false">Stake MHO</a><a class="btn ghost" href="#bond" onclick="document.querySelector('[data-view=bond]').click();return false">Bond ETH</a></div></div>
+      <div class="card ringw"><div class="ring" id="ring"><div id="mRebase">—</div></div><div class="stat"><div class="l">Next rebase</div><div class="v">epoch <span id="mEpoch">0</span></div><div class="s">index <span id="mIndex">—</span> MHO / sMHO</div><div class="s">ETH <span id="mEth">—</span></div></div></div>
+    </div>
+    <div class="g4">
+      <div class="card stat"><div class="l">Treasury</div><div class="v" id="mTreasury">—</div><div class="s" id="mBacking">—</div></div>
+      <div class="card stat"><div class="l">MHO price</div><div class="v" id="mPrice">—</div><div class="s" id="mMc">—</div></div>
+      <div class="card stat"><div class="l">Total staked</div><div class="v" id="mStaked" style="font-size:20px">—</div><div class="s" id="mRatio">—</div></div>
+      <div class="card stat"><div class="l">Runway</div><div class="v" id="mRunway">—</div><div class="s">at current emissions</div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ph"><span class="pt">Live tape</span><span class="mono tl" id="stRatioLbl"></span></div><div class="bar"><i id="stBar"></i></div>
+        <div class="tape" id="stRows" style="margin-top:12px"><div class="psub">Every stake, bond and unstake hits this tape the moment it lands on Robinhood Chain.</div></div></div>
+      <div class="card" id="lbPanel" style="display:none"><div class="ph"><span class="pt">Top stakers</span></div><div class="rows" id="lbRows" style="margin-top:8px"></div></div>
+      <div class="card"><div class="ph"><span class="pt">How (3,3) works</span></div><div class="rows" style="margin-top:8px">
+        <div class="row"><span>Stake</span><b>MHO → sMHO, rebases every epoch</b></div><div class="row"><span>Bond</span><b>ETH / USDG → discounted MHO</b></div><div class="row"><span>Treasury</span><b>every bond, read live on Robinhood Chain</b></div><div class="row"><span>Vest</span><b>5 days, linear, claim any time</b></div></div></div>
+    </div>
+  </section>
+
+  <!-- STAKE -->
+  <section id="stake" class="hide"><div class="g2">
+    <div class="card"><div class="pt">Stake MHO</div><div class="psub">Stake to receive sMHO. Your balance compounds every epoch. Staking is a real deposit: your wallet sends MHO to the treasury <span class="mono" data-tre>wallet</span> and the server credits sMHO only after it reads the transfer on Robinhood Chain.</div>
+      <div class="note" id="preStake" style="margin-top:14px">Staking opens the moment $MHO launches on Robinhood Chain. <a href="#bond" onclick="document.querySelector('[data-view=bond]').click();return false">Bond ETH or USDG now</a> to get MHO below market, then claim &amp; stake.</div>
+      <div class="seg"><button class="on" id="segStake">Stake</button><button id="segUnstake">Unstake</button></div>
+      <div class="field"><div class="ig"><input id="stakeAmt" type="text" inputmode="decimal" placeholder="0.0"><span class="max" id="stakeMax">MAX</span></div><button class="btn primary" id="stakeBtn">Stake</button></div>
+      <div style="margin-top:22px"><div class="stat"><div class="l">Your staked balance</div></div><div class="bignum" id="yStaked">—</div></div></div>
+    <div class="card"><div class="pt">Your position</div><div class="rows" style="margin-top:8px">
+      <div class="row" id="yLockRow" style="display:none"><span>Unstake unlocks in</span><b id="yLock" class="tl">—</b></div>
+      <div class="row"><span>Wallet balance</span><b id="yBalance">—</b></div><div class="row"><span>Next reward</span><b class="tl" id="yNext">—</b></div><div class="row"><span>APY</span><b class="tl" id="yApy">—</b></div><div class="row"><span>Next rebase</span><b id="yRebase">—</b></div>
+      <div class="row"><span>ROI · 5 days</span><b class="tl" id="yRoi5">—</b></div><div class="row"><span>ROI · 7 days</span><b class="tl" id="yRoi7">—</b></div><div class="row"><span>ROI · 30 days</span><b class="tl" id="yRoi30">—</b></div><div class="row"><span>ROI · 1 year</span><b class="tl" id="yRoi1y">—</b></div></div></div>
+  </div></section>
+
+  <!-- BOND -->
+  <section id="bond" class="hide">
+    <div class="card"><div class="ph"><span class="pt">Bond marketplace</span><span class="mono mut">paid on Robinhood Chain · verified on-chain</span></div>
+      <div class="psub">Pay ETH, WETH or USDG to the treasury and receive MHO below market, vesting linearly over 5 days. Your wallet sends the payment; the server reads the receipt and credits the amount that actually arrived.</div>
+      <div class="bonds" id="bondCards"></div></div>
+    <div class="card"><div class="pt">Your bonds</div><div id="yourBonds"><div class="psub">No active bonds.</div></div></div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calc" class="hide"><div class="card"><div class="pt">Staking calculator</div><div class="psub">Project your MHO at the current rate. Compounding is per epoch.</div>
+    <div class="g2" style="margin-top:18px"><div><div class="stat"><div class="l">MHO staked</div></div><div class="field" style="margin-top:8px"><div class="ig"><input id="calcAmt" type="text" inputmode="decimal" value="10000"></div></div></div>
+      <div><div class="stat"><div class="l">Days staked · <b id="calcDaysL" class="tl">30</b></div></div><input id="calcDays" type="range" min="1" max="365" value="30" style="width:100%;margin-top:22px"></div></div>
+    <div class="g3" style="margin-top:18px"><div class="card stat" style="background:var(--p2)"><div class="l">Projected MHO</div><div class="v" id="calcOut">—</div><div class="s" id="calcMult">—</div></div>
+      <div class="card stat" style="background:var(--p2)"><div class="l">Projected value</div><div class="v" id="calcUsd">—</div><div class="s">at $<span id="calcPrice">—</span> / MHO</div></div>
+      <div class="card stat" style="background:var(--p2)"><div class="l">Profit</div><div class="v tl" id="calcProfit">—</div><div class="s">vs not staking</div></div></div>
+    <p class="note">The projection holds today's rate constant. The APY is an emission rate paid in more MHO, so the dollar value depends on the MHO price, which more supply can lower.</p></div></section>
+</main>
+<div class="toast" id="toast"></div>
+<footer class="foot"><div class="wrap"><div class="logo"><img src="/client/mark.svg" alt="" width="22" height="22">MHO</div><p>The (3,3) reserve of Robinhood Chain. Staked MHO and bond payments are held in the treasury wallet and visible on-chain; rebases, the index and vesting run in the MHO ledger and payouts are sent from the treasury. <a href="/">Home</a> · <a href="/docs">Docs</a></p></div></footer>
+<script src="/client/src/app.js"></script>
+<script>fetch('/api/config').then((r)=>r.json()).then((c)=>{document.querySelectorAll('[data-x]').forEach((a)=>{if(c.x){a.href=c.x;a.hidden=false;}});document.querySelectorAll('[data-tre]').forEach((e)=>{if(/^0x[0-9a-fA-F]{40}$/.test(c.treasury||''))e.textContent=c.treasury;});}).catch(()=>{});</script>
+</body>
+</html>

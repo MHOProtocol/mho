@@ -1,0 +1,8 @@
+node_modules/
+data.json
+*.dev.json
+*.data.json
+.env
+_studio/
+brand/
+.claude/
