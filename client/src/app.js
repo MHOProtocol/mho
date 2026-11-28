@@ -5,6 +5,7 @@
   let anchor = null, stakeMode = 'stake';
   const isW = (s) => /^0x[a-fA-F0-9]{40}$/.test(s);
   const commas = (n, d) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const px = (n) => !(n > 0) ? '0' : n >= 1 ? n.toFixed(2) : n >= 0.01 ? n.toFixed(4) : n.toFixed(Math.min(12, 2 - Math.floor(Math.log10(n))));
   const money = (n) => '$' + (n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(2));
   const tok = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? commas(n, 0) : commas(n, 2);
   const pct = (n) => (n * 100).toLocaleString('en-US', { maximumFractionDigits: n < 0.01 ? 3 : 2 }) + '%';
@@ -87,7 +88,7 @@
     else { boostLeft = 0; card && card.classList.remove('boosting'); note.textContent = 'compounding every ' + Math.round(M.rebaseSec / 60) + ' min'; }
     $('mTreasury').textContent = money(M.treasury);
     const T = M.treasuryOnchain || {}; $('mBacking').textContent = (T.eth || 0).toFixed(2) + ' ETH · ' + commas(T.usdg || 0, 0) + ' USDG on-chain';
-    $('mPrice').textContent = '$' + M.price.toFixed(M.price < 0.01 ? 5 : 4); $('mMc').textContent = 'mcap ' + money(M.marketCap);
+    $('mPrice').textContent = '$' + px(M.price); $('mMc').textContent = 'mcap ' + money(M.marketCap);
     $('mRatio').textContent = pct(M.stakingRatio) + ' of supply';
     $('mRunway').textContent = M.runwayDays == null ? '—' : M.runwayDays >= 365 ? (M.runwayDays / 365).toFixed(1) + ' yr' : M.runwayDays >= 1 ? Math.round(M.runwayDays) + ' days' : (M.runwayDays * 24).toFixed(1) + ' h';
     $('mEpoch').textContent = M.epoch; $('mEth').textContent = T.ethUsd ? '$' + T.ethUsd.toFixed(2) : '—';
@@ -115,12 +116,12 @@
     if (stakeMode === 'unstake') { const b = $('stakeBtn'); b.disabled = left > 0; b.textContent = left > 0 ? 'Locked · ' + fmtDur(left) : 'Unstake'; } }
   let bondDrawn = '';
   function renderBonds() {
-    if (!M) return; const key = M.bonds.map((b) => b.id + b.price.toFixed(6) + b.assetUsd).join('|'); if (key === bondDrawn) return; bondDrawn = key;
+    if (!M) return; const key = M.bonds.map((b) => b.id + b.price + b.assetUsd).join('|'); if (key === bondDrawn) return; bondDrawn = key;
     const typed = {}; M.bonds.forEach((b) => { const el = $('bondAmt_' + b.id); if (el) typed[b.id] = el.value; });
     $('bondCards').innerHTML = M.bonds.map((b) => `
       <div class="bond"><div class="bh"><span class="asset ${b.id}">${b.name === 'USDG' ? '$' : 'H'}</span><div><h3>${b.name}</h3><div class="dl">${b.vestDays}-day linear vest · min ${b.min} ${b.name}</div></div><div class="disc">−${(b.discount * 100).toFixed(1)}%</div></div>
-        <div class="br"><span>Bond price</span><b class="mono">$${b.price.toFixed(b.price < 0.01 ? 6 : 4)}</b></div>
-        <div class="br"><span>Market price</span><b class="mono">$${M.price.toFixed(M.price < 0.01 ? 6 : 4)}</b></div>
+        <div class="br"><span>Bond price</span><b class="mono">$${px(b.price)}</b></div>
+        <div class="br"><span>Market price</span><b class="mono">$${px(M.price)}</b></div>
         <div class="br"><span>${b.name} price</span><b class="mono">$${b.assetUsd ? b.assetUsd.toFixed(2) : '—'}</b></div>
         <div class="br"><span>You receive</span><b class="mono tl" id="bondOut_${b.id}">—</b></div>
         <div class="bf"><input id="bondAmt_${b.id}" type="text" inputmode="decimal" placeholder="${b.name} amount" value="${typed[b.id] || ''}"><button data-bond="${b.id}">Bond</button></div>
@@ -188,7 +189,7 @@
     if (lockUntil) updateLockUI();
     if (boostLeft > 0) { boostLeft = (boostEnd - Date.now()) / 1000; const b = $('boostCd'); if (b) { const s = Math.max(0, boostLeft); b.textContent = Math.floor(s / 3600) + ':' + String(Math.floor((s % 3600) / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0'); } }
   }
-  function calc() { if (!M) return; const amt = parseFloat($('calcAmt').value) || 0, days = +$('calcDays').value; $('calcDaysL').textContent = days; $('calcPrice').textContent = M.price.toFixed(M.price < 0.01 ? 5 : 4);
+  function calc() { if (!M) return; const amt = parseFloat($('calcAmt').value) || 0, days = +$('calcDays').value; $('calcDaysL').textContent = days; $('calcPrice').textContent = px(M.price);
     const out = amt * Math.pow(1 + M.rate, (days * 86400) / M.rebaseSec); $('calcOut').textContent = tok(out) + ' MHO'; $('calcMult').textContent = (out / (amt || 1)).toFixed(1) + '× your stake'; $('calcUsd').textContent = money(out * M.price); $('calcProfit').textContent = '+' + money((out - amt) * M.price); }
   $('calcAmt').addEventListener('input', calc); $('calcDays').addEventListener('input', calc);
   loadConfig().then(() => { if (wallet) loadChainBalance(); }); loadMetrics(); if (wallet) loadAccount();

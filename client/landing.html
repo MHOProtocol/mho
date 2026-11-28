@@ -129,6 +129,7 @@ h2{font:800 clamp(30px,4.2vw,52px)/1.04 var(--sans);letter-spacing:-.035em;margi
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
+  const px = (n) => !(n > 0) ? '0' : n >= 1 ? n.toFixed(2) : n >= 0.01 ? n.toFixed(4) : n.toFixed(Math.min(12, 2 - Math.floor(Math.log10(n))));
   const money = (n) => '$' + (n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(2));
   const tok = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? Math.round(n).toLocaleString() : n.toFixed(2);
   let M = null, t0 = 0;
@@ -138,9 +139,9 @@ h2{font:800 clamp(30px,4.2vw,52px)/1.04 var(--sans);letter-spacing:-.035em;margi
     $('tApy').textContent = Math.round(M.apy).toLocaleString() + '%'; $('tEpoch').textContent = 'epoch ' + M.epoch; $('tReb').textContent = Math.round(M.rebaseSec / 60);
     $('tTre').textContent = money(M.treasury); $('tEth').textContent = T.ethUsd ? '$' + T.ethUsd.toFixed(2) : '—';
     const best = M.bonds.slice().sort((a, b) => b.discount - a.discount)[0]; $('tBond').textContent = best ? best.name + ' −' + (best.discount * 100).toFixed(1) + '%' : '—';
-    $('sT').textContent = money(M.treasury); $('sP').textContent = '$' + M.price.toFixed(M.price < 0.01 ? 5 : 4); $('sS').textContent = tok(M.totalStaked); $('sN').textContent = M.stakers || 0;
+    $('sT').textContent = money(M.treasury); $('sP').textContent = '$' + px(M.price); $('sS').textContent = tok(M.totalStaked); $('sN').textContent = M.stakers || 0;
     $('lRate').textContent = '+' + (M.rate * 100).toFixed(4) + '% / epoch';
-    $('bt').innerHTML = M.bonds.map((b) => `<tr><td>${b.name}</td><td class="up">−${(b.discount * 100).toFixed(1)}%</td><td>$${b.price.toFixed(b.price < 0.01 ? 6 : 4)}</td><td>${b.name === 'USDG' ? 'USDG (6 dp)' : b.name === 'ETH' ? 'native ETH' : 'WETH token'}</td><td>${b.vestDays} days</td><td>${b.min} ${b.name}</td></tr>`).join('');
+    $('bt').innerHTML = M.bonds.map((b) => `<tr><td>${b.name}</td><td class="up">−${(b.discount * 100).toFixed(1)}%</td><td>$${px(b.price)}</td><td>${b.name === 'USDG' ? 'USDG (6 dp)' : b.name === 'ETH' ? 'native ETH' : 'WETH token'}</td><td>${b.vestDays} days</td><td>${b.min} ${b.name}</td></tr>`).join('');
   }
   async function block() { try { const r = await fetch('https://rpc.mainnet.chain.robinhood.com', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }) }); const j = await r.json(); $('sB').textContent = parseInt(j.result, 16).toLocaleString(); } catch (e) {} }
   load(); block(); setInterval(load, 8000); setInterval(block, 4000);

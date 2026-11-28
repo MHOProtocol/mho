@@ -60,7 +60,7 @@ async function pollPrice() {
     if (pairs[0]) TOKEN_PRICE = +pairs[0].priceUsd;
   } catch (e) { /* keep last good */ }
 }
-pollPrice(); setInterval(pollPrice, 60000);
+pollPrice(); setInterval(pollPrice, 20000);
 // The treasury wallet holds every staked $MHO, so its on-chain balance IS the total staked pool.
 // We read it directly — the off-chain ledger's own tally can reset on redeploy, this cannot.
 let treasuryStaked = 0;
